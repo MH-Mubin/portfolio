@@ -3,7 +3,7 @@ import Chips from '../ui/chips'
 import LockIcon from './lock-icon'
 import styles from './project-card.module.css'
 
-const tagFor = (item: WorkItem) =>
+export const tagFor = (item: WorkItem) =>
   item.kind === 'dev' ? 'Dev project' : item.confidential ? 'QA case study' : 'QA project'
 
 const ProjectCard = ({ item, onOpenCase }: { item: WorkItem; onOpenCase: (id: string) => void }) => {
@@ -21,10 +21,10 @@ const ProjectCard = ({ item, onOpenCase }: { item: WorkItem; onOpenCase: (id: st
             <LockIcon />
             Confidential
           </span>
-        ) : item.status === 'in-progress' ? (
-          <span className={styles.wip}>
+        ) : item.live ? (
+          <span className={styles.live}>
             <span className="pulse" aria-hidden="true" />
-            In progress
+            Live
           </span>
         ) : repo ? (
           <span className={styles.meta}>{repo}</span>
@@ -63,7 +63,15 @@ const ProjectCard = ({ item, onOpenCase }: { item: WorkItem; onOpenCase: (id: st
             </span>
           </a>
         ) : (
-          <span>{item.status === 'in-progress' ? 'Repository goes public on completion' : 'Repository not public yet'}</span>
+          <span>Repository not public yet</span>
+        )}
+        {item.live && (
+          <a href={item.live} target="_blank" rel="noopener noreferrer">
+            Live site{' '}
+            <span className="arr" aria-hidden="true">
+              ↗
+            </span>
+          </a>
         )}
       </div>
     </article>

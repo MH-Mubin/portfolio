@@ -8,6 +8,7 @@ import { vars } from '@/lib/style'
 import Chips from '../ui/chips'
 import SidePanel, { CloseButton } from '../ui/side-panel'
 import LockIcon from './lock-icon'
+import { tagFor } from './project-card'
 import styles from './case-study-panel.module.css'
 
 /** Renders `backtick` spans as <code>. */
@@ -30,18 +31,32 @@ const CaseStudyPanel = ({ item, onClose }: { item: WorkItem | null; onClose: () 
     <SidePanel open={Boolean(item)} onClose={onClose} size="case" labelledBy="case-title">
       {shown && study && (
         <>
-          <div className={styles.head}>
-            <span className={styles.tag}>QA case study</span>
+          <div className={styles.head} data-kind={shown.kind}>
+            <span className={styles.tag}>{tagFor(shown)}</span>
             <CloseButton onClick={onClose} label="Close case study" initialFocus />
           </div>
-          <div className={`${styles.body} ${item ? styles.shown : ''}`}>
+          <div className={`${styles.body} ${item ? styles.shown : ''}`} data-kind={shown.kind}>
             <h2 id="case-title" className={styles.title}>
               {shown.title}
             </h2>
-            <p className={styles.confidential}>
-              <LockIcon />
-              Company project · described without internal details
-            </p>
+            {shown.confidential ? (
+              <p className={styles.confidential}>
+                <LockIcon />
+                Company project · described without internal details
+              </p>
+            ) : (
+              <div className={styles.personal}>
+                <span>Personal project{shown.github ? '' : ' · private repository'}</span>
+                {shown.live && (
+                  <a className="btn btn-ghost" href={shown.live} target="_blank" rel="noopener noreferrer">
+                    Visit live site{' '}
+                    <span className="arr" aria-hidden="true">
+                      ↗
+                    </span>
+                  </a>
+                )}
+              </div>
+            )}
             <dl className={styles.facts}>
               <div>
                 <dt>Platforms</dt>

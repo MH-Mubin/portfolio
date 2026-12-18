@@ -16,15 +16,16 @@ export type WorkItem = {
   summary: string
   tech: string[]
   github?: string
+  /** A running deployment, shown as a "Live" badge and a "Live site" link. */
+  live?: string
   /** Company work: it goes in the company rail and is never linked. */
   confidential?: boolean
-  /** The wide first card in the company rail. */
+  /** The wide first card in its rail. */
   featured?: boolean
   /** Only used by the featured card. */
   checklist?: { status: 'pass' | 'fail'; text: string; note?: string }[]
   /** Opens the case-study side panel. */
   caseStudy?: CaseStudy
-  status?: 'in-progress'
 }
 
 export const work: WorkItem[] = [
@@ -74,32 +75,36 @@ export const work: WorkItem[] = [
     title: 'Social & Dating Platform',
     context: 'Android · iOS · Responsive web',
     summary:
-      'Social platform with real-time chat. I verified WebSocket message states (sent → delivered → read), delivery receipts and sequence ordering, then simulated packet loss to confirm queued messages resend on reconnect without duplicates or reordering. Also covered infinite-scroll feeds under concurrency, chunked media uploads on 2G/3G, and push delivery through FCM and APNs.',
-    tech: ['WebSockets', 'Playwright', 'Chrome DevTools', 'FCM / APNs', 'Network throttling'],
+      'A social and dating platform with real-time chat and calls. I tested the dating core end to end (discovery with distance and preference filters, mutual matches that unlock chat, block and report, privacy controls and premium features), plus WebSocket message delivery, offline resend without duplicates, feeds under load and push through FCM and APNs.',
+    tech: ['WebSockets', 'Playwright', 'Geolocation', 'Subscriptions', 'FCM / APNs', 'Network throttling'],
     confidential: true,
     caseStudy: {
       platforms: 'Android · iOS · Responsive web',
-      focus: 'Real-time WebSockets, high-concurrency feeds, media processing pipelines',
+      focus: 'Dating flows, real-time chat and calls, high-concurrency feeds',
       points: [
         {
-          title: 'WebSocket events',
-          text: 'Designed verification matrices for message states (Sent → Delivered → Read), delivery receipts, typing indicators and sequence ordering.',
+          title: 'Discovery and matching',
+          text: 'Verified like/pass discovery, mutual matches and match notifications, and that chat opens only after both people match; tested distance and preference filters as location changes.',
         },
         {
-          title: 'Offline queue and reconnect',
-          text: 'Simulated packet loss and offline states to confirm queued messages sent on reconnect with no duplicates or reordering.',
+          title: 'Profiles, safety and privacy',
+          text: 'Tested profile and photo flows; block, report and unmatch, so a blocked person disappears from discovery, matches and chat; and visibility settings.',
         },
         {
-          title: 'Feeds under concurrency',
-          text: 'Validated infinite-scroll cursor pagination, concurrent posts, reactions, nested comments and real-time feed updates under heavy traffic.',
+          title: 'Premium features',
+          text: 'Confirmed that premium features such as the verified profile badge and seeing who visited your profile unlock only for subscribers, and lock again when the plan ends.',
         },
         {
-          title: 'Chunked media uploads',
-          text: 'Tested multipart chunked uploads and compression for images, video and audio notes on throttled 2G/3G networks.',
+          title: 'Real-time chat and calls',
+          text: 'Verified message states (Sent → Delivered → Read), receipts and ordering over WebSockets, offline messages resending without duplicates, and voice and video calls across network changes.',
+        },
+        {
+          title: 'Feeds and media',
+          text: 'Validated infinite-scroll feeds under concurrent posts and reactions, and chunked photo, video and voice-note uploads on throttled 2G/3G.',
         },
         {
           title: 'Push notifications',
-          text: 'Validated background payloads, badge counts and deep-link routing through FCM and APNs.',
+          text: 'Validated background payloads, badge counts and deep links through FCM and APNs.',
         },
       ],
     },
@@ -262,12 +267,46 @@ export const work: WorkItem[] = [
   {
     id: 'fullstack-ecommerce',
     kind: 'dev',
-    status: 'in-progress',
     title: 'Full-Stack E-Commerce Platform',
-    context: 'NestJS · Next.js · PostgreSQL',
+    context: 'NestJS · Next.js · PostgreSQL · Prisma',
     summary:
-      'The project I am building now: a NestJS API on PostgreSQL through Prisma, with a Next.js storefront on top. The repository goes public once it is complete.',
-    tech: ['NestJS', 'Next.js', 'PostgreSQL', 'Prisma', 'TypeScript'],
+      'A single-vendor online store I built end to end and launched: a customer storefront and an admin portal on a NestJS API, backed by PostgreSQL through Prisma. 50 tables, 250+ API endpoints, tested with Postman and Playwright.',
+    tech: ['NestJS', 'Next.js', 'PostgreSQL', 'Prisma', 'TypeScript', 'Playwright', 'Postman', 'GitHub Actions'],
+    live: 'https://fiesta-trading.malaysiawest.cloudapp.azure.com/',
+    featured: true,
+    checklist: [
+      { status: 'pass', text: 'product search, filters and variant images' },
+      { status: 'pass', text: 'cart, checkout and order tracking' },
+      { status: 'pass', text: 'cash on delivery and mobile-wallet payments' },
+      { status: 'pass', text: 'admin portal with role-based access' },
+      { status: 'pass', text: 'live order updates and sales reports' },
+    ],
+    caseStudy: {
+      platforms: 'Storefront · Admin portal · REST API',
+      focus: 'End-to-end retail: catalogue, checkout and order operations',
+      points: [
+        {
+          title: 'Storefront',
+          text: 'Product catalogue with search, autocomplete, filters and variant images; wishlist, reviews and back-in-stock alerts.',
+        },
+        {
+          title: 'Checkout and orders',
+          text: 'A guest cart that carries over at sign-in, coupons, cash on delivery and mobile-wallet payments, order tracking, exchanges and printable receipts.',
+        },
+        {
+          title: 'Admin portal',
+          text: 'A live order desk, catalogue and stock management, customers, campaigns and sales reports, with role-based access for staff.',
+        },
+        {
+          title: 'Engineering',
+          text: 'A TypeScript monorepo: a NestJS API and a Next.js web app sharing types, PostgreSQL through Prisma (50 tables, 250+ endpoints), real-time updates with server-sent events, and CI/CD on every push.',
+        },
+        {
+          title: 'Testing',
+          text: 'API suites in Postman and end-to-end flows in Playwright across the storefront and admin portal, with a full regression run at the end of every milestone.',
+        },
+      ],
+    },
   },
   {
     id: 'api-test-framework',
@@ -371,7 +410,7 @@ export const rails: Rail[] = [
     eyebrow: 'Personal projects · Development expertise',
     title: 'Backends and apps I built end to end',
     subtitle:
-      'Open-source work that shows the developer side, and why I read the payload and the database row, not just the screen.',
+      'Projects that show the developer side, and why I read the payload and the database row, not just the screen.',
     end: {
       title: 'More on GitHub',
       text: 'All public repositories, with full commit history.',

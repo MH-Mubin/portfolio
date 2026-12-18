@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useState } from 'react'
-import { companyWork, personalWork, rails } from '@/data/work'
+import { companyWork, personalWork, rails, work } from '@/data/work'
 import CaseStudyPanel from './case-study-panel'
 import ProjectRail from './project-rail'
 
@@ -20,7 +20,7 @@ const ProjectRails = () => {
           onOpenCase={openCase}
         />
       ))}
-      <CaseStudyPanel item={companyWork.find((item) => item.id === openId) ?? null} onClose={closeCase} />
+      <CaseStudyPanel item={work.find((item) => item.id === openId) ?? null} onClose={closeCase} />
     </>
   )
 }

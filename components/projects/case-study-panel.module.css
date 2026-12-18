@@ -30,6 +30,15 @@
   background: var(--ac);
 }
 
+/* personal (dev) projects use the developer blue */
+.head[data-kind='dev'] .tag::before {
+  background: var(--dev);
+}
+
+.body[data-kind='dev'] .number {
+  color: var(--dev);
+}
+
 .body {
   padding: 28px var(--pad) 48px;
 }
@@ -48,6 +57,22 @@
   margin-top: 12px;
   font: 12px var(--mono);
   color: var(--tx3);
+}
+
+.personal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 12px;
+  font: 12px var(--mono);
+  color: var(--tx3);
+}
+
+.personal a {
+  min-height: 36px;
+  padding: 8px 14px;
+  font: 500 13px var(--sans);
 }
 
 .facts {
