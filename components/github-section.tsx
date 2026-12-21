@@ -29,7 +29,7 @@ const topTools = (() => {
 
 const heading = (
   <SectionHeading
-    index="05"
+    index="06"
     kicker="GitHub"
     title="GitHub activity"
     subtitle="Repositories and languages come straight from the GitHub API and refresh every hour."

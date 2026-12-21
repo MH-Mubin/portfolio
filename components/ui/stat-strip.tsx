@@ -3,7 +3,7 @@ import { vars } from '@/lib/style'
 import styles from './stat-strip.module.css'
 
 /** "15+" counts up to 15 when revealed; four-digit values such as years stay as they are. */
-const StatValue = ({ value }: { value: string }) => {
+export const StatValue = ({ value }: { value: string }) => {
   const match = value.match(/^(\d+)(.*)$/)
   if (!match || Number(match[1]) > 999) return <>{value}</>
   return (

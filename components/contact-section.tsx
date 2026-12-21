@@ -15,7 +15,7 @@ const intro =
 
 const ContactSection = () => (
   <section id="contact" className="section">
-    <SectionHeading index="06" kicker="Contact" title="Let's talk about your next release." />
+    <SectionHeading index="07" kicker="Contact" title="Let's talk about your next release." />
     <div className={styles.grid}>
       <div data-r style={vars({ '--d': 2 })}>
         <p className={styles.intro}>{intro}</p>

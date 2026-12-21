@@ -3,6 +3,7 @@ import HeroSection from '../components/hero-section'
 import AboutSection from '../components/about-section'
 import ExperienceSection from '../components/experience-section'
 import SkillsSection from '../components/skills-section'
+import QaLabSection from '../components/qa-lab-section'
 import ProjectsSection from '../components/projects-section'
 import GithubSection from '../components/github-section'
 import ContactSection from '../components/contact-section'
@@ -18,6 +19,7 @@ export default function Page() {
         <AboutSection />
         <ExperienceSection />
         <SkillsSection />
+        <QaLabSection />
         <ProjectsSection />
         <GithubSection />
         <ContactSection />

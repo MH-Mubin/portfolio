@@ -1,0 +1,129 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 36px;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+}
+
+@media (min-width: 641px) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stats li {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--s1);
+  font: 12px/1.45 var(--mono);
+  color: var(--tx3);
+}
+
+.stats b {
+  display: block;
+  margin-bottom: 6px;
+  font: 600 30px/1.1 var(--sans);
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--tx);
+}
+
+.pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+  list-style: none;
+}
+
+.pipeline li {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--s1);
+  font: 12px var(--mono);
+  color: var(--tx2);
+}
+
+.pipeline li::before {
+  content: '✓ ';
+  color: var(--ac);
+  font-weight: 700;
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.source {
+  font: 12px var(--mono);
+  color: var(--tx3);
+}
+
+.faults {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #121215, #0c0c0e);
+  font: 12.5px/1.5 var(--mono);
+}
+
+.faultsHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+  color: var(--tx3);
+}
+
+.faultsHead b {
+  font-weight: 500;
+  color: var(--ac);
+  white-space: nowrap;
+}
+
+.faults ul {
+  list-style: none;
+}
+
+.faults li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 6px;
+  padding: 6px 0;
+  color: var(--tx);
+}
+
+.faults li i {
+  font-style: normal;
+  color: var(--ac);
+}
+
+.faults li em {
+  display: block;
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--tx3);
+}
