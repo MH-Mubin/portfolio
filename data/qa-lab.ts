@@ -7,14 +7,18 @@ export const qaLab = {
   summary:
     'Ledger is a small wallet app I built to show how I test, in public: money transfers, two-factor login, admin roles and live notifications. Every push runs the full suite on five browsers and phones, and a fault-seeding check switches on eight known faults one at a time to prove the tests detect each one.',
   /** Shown when the live report can't be reached. Update it now and then. */
-  fallbackTests: 261,
+  fallbackTests: 318,
   /** The CI pipeline, in order. */
   pipeline: [
     'Unit · Jest',
     'Contracts · Pactum + Ajv',
     'API · DB · security · Playwright',
     'UI × 5 browsers',
+    'Accessibility · axe',
+    'Visual regression',
     'Postman · Newman',
+    'Load · JMeter',
+    'Security scan · OWASP ZAP',
     'Fault seeding',
   ],
   /** Every seeded fault and the kind of test that detects it. CI fails if any one goes undetected. */
@@ -29,5 +33,5 @@ export const qaLab = {
     { id: 'ws-duplicate', detectedBy: 'WebSocket test' },
   ],
   /** Listed in the QA Lab README. */
-  bugsFound: 5,
+  bugsFound: 10,
 }
