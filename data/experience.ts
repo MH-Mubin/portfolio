@@ -11,7 +11,7 @@ export type Role = {
 export const roles: Role[] = [
   {
     title: 'SQA Engineer',
-    company: 'Avian BPO & IT',
+    company: 'Software company',
     location: 'Dhaka, Bangladesh',
     period: 'May 2025 – Present',
     current: true,

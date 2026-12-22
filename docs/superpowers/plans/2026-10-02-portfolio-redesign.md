@@ -24,7 +24,7 @@ heavier client code is the pinned rail engine and the two side panels.
 - Colours only from the tokens in `app/globals.css`. `--tx3` is `#8b8b94` (AA contrast). No gradient text.
 - Easing `cubic-bezier(.16,1,.3,1)` (`var(--e)`); reveals 0.9s with an 80ms stagger step (`--d`).
 - Every animation respects `prefers-reduced-motion`.
-- No phone number anywhere in the site. Employer is named "Avian BPO & IT". Canonical URL `https://www.mh-mubin.me`.
+- No phone number anywhere in the site. Employer is not named; it reads "Software company". Canonical URL `https://www.mh-mubin.me`.
 - No committed tests (project rule). Verification is `npm run type-check`, `npm run lint`, `npm run build`, plus ad hoc
   Playwright checks through the Playwright MCP.
 - JSX text must not contain raw `'` or `"` (the `react/no-unescaped-entities` lint rule). Put such text in a `{'…'}`
@@ -408,7 +408,7 @@ export const site = {
     'SQA Engineer specialising in Playwright test automation, API contract validation and database integrity across web, mobile and browser-extension clients, with a full-stack background in Node.js, NestJS, React and PostgreSQL.',
   availability: 'Open to full-time SQA / SDET roles',
   location: 'Dhaka, Bangladesh',
-  company: 'Avian BPO & IT',
+  company: 'Software company',
   /** The two role lines under the name in the hero. */
   roles: [
     { title: 'SQA Engineer', detail: 'Test Automation & Systems Verification', kind: 'qa' },
@@ -2843,7 +2843,7 @@ with:
 
 ```ts
     title: 'SQA Engineer',
-    company: 'Avian BPO & IT',
+    company: 'Software company',
 ```
 
 - [ ] **Step 2: Create `components/ui/chips.tsx`**
@@ -3051,7 +3051,7 @@ export default ExperienceSection
 Run `npm run type-check` and `npm run lint`. Expected: clean.
 
 Visual check against the mockup Experience section:
-- **Desktop:** the period and "● Current role" sit in the left column; the company reads "Avian BPO & IT · Dhaka,
+- **Desktop:** the period and "● Current role" sit in the left column; the company reads "Software company · Dhaka,
   Bangladesh"; the highlights are in two columns, followed by the tool chips and the education row.
 - **Phone:** everything stacks.
 

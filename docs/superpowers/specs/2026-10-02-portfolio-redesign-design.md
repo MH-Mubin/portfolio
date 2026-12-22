@@ -29,7 +29,7 @@ This is a **visual redesign plus the content decisions below**. The seven sectio
 | Mobile menu | A side panel covering ~84% of the width slides in from the right; the page stays visible, blurred, in the remaining strip |
 | Hero roles | Two equal lines: ● SQA Engineer · Test Automation & Systems Verification (green), ● Full-Stack Developer · Node.js, NestJS, React & PostgreSQL (blue) |
 | Stats style | Inline: number, then label and context line side by side, in hairline cells |
-| Employer | Named: **Avian BPO & IT** (previously hidden) |
+| Employer | Not named: shown as **Software company** |
 | Phone number | Removed from the site entirely |
 | Domain | **https://www.mh-mubin.me** becomes the canonical URL (mh-mubin.me already redirects there and is served by Vercel) |
 | About text | Current story kept, plus one new paragraph on owning the QA process |
@@ -143,7 +143,7 @@ Section ids, in order: `#top` (hero), `#about`, `#experience`, `#skills`, `#proj
 
 | Value | Label | Context line |
 |---|---|---|
-| 1+ yr | Professional SQA | At Avian BPO & IT since May 2025 |
+| 1+ yr | Professional SQA | At Software company since May 2025 |
 | 7+ | Company projects tested | Web, Android, iOS and browser extensions |
 | 15+ | A/B variants validated | Telemetry, routing and analytics events |
 | 6+ | Open-source dev projects | Node.js, NestJS and React backends and apps |
@@ -152,7 +152,7 @@ Section ids, in order: `#top` (hero), `#about`, `#experience`, `#skills`, `#proj
 
 - **Left column:**
   - "About me" heading
-  - an "at a glance" list: Role · SQA Engineer, Company · Avian BPO & IT, Since · May 2025, Education ·
+  - an "at a glance" list: Role · SQA Engineer, Company · Software company, Since · May 2025, Education ·
     B.Sc. CSE, BUBT, Based in · Dhaka, Bangladesh, Open to · Full-time SQA / SDET roles
 - **Right column:** the story. The current two paragraphs come first; the first is in primary text, the others in
   body text. A third paragraph is added:
@@ -173,7 +173,7 @@ Section ids, in order: `#top` (hero), `#about`, `#experience`, `#skills`, `#proj
 
 - **Heading:** "Experience & education", with the existing subtitle.
 - **Layout:** each entry is a row: a 240px meta column (period in mono, plus a "● Current role" badge), and a body
-  holding the title, "Avian BPO & IT · Dhaka, Bangladesh", the six highlights in two columns, and tool chips.
+  holding the title, "Software company · Dhaka, Bangladesh", the six highlights in two columns, and tool chips.
 - **Education row:** "Education" in the meta column, then the degree, institution, and the coursework line.
 - **Smaller screens:** the meta column stacks above the body on tablet, and the highlights become one column on
   phones.
@@ -309,7 +309,7 @@ measured at 0px off centre at every size tested.
 |---|---|
 | `data/site.ts` | `url: 'https://www.mh-mubin.me'`. `availability: 'Open to full-time SQA / SDET roles'`. Replace `role`/`secondRole` with `roles: [{ title: 'SQA Engineer', detail: 'Test Automation & Systems Verification', kind: 'qa' }, { title: 'Full-Stack Developer', detail: 'Node.js, NestJS, React & PostgreSQL', kind: 'dev' }]` (`title` metadata still reads "SQA Engineer & Full-Stack Developer"). Name the company in `currentRole`. **Delete `phone`.** Add `commitsLastYear: '130+'` with a comment saying it is edited by hand. |
 | `data/about.ts` | Add the third story paragraph. Stats become `{ value, label, context }` with the values and context lines from §4.3. Replace `buildSkills` / `verifySkills` with `buildVerify: { build, verify }[]` in the paired order from §4.4. Add `facts: { label, value }[]`. |
-| `data/experience.ts` | `company: 'Avian BPO & IT'`, and remove the "deliberately not named" comment. |
+| `data/experience.ts` | `company: 'Software company'`, and remove the "deliberately not named" comment. |
 | `data/work.ts` | Delete `workFilters` and `WorkFilter`. A project's rail comes from `confidential` (company if true, personal otherwise). Its tag comes from `kind` plus the rail: "QA case study" (qa, company), "QA project" (qa, personal), "Dev project" (dev). No new field is needed. Add `caseStudy?: { platforms, focus, points: { title, text }[] }` to the seven company items, using the text from the mockup. Add `status?: 'in-progress'`. Add the Full-Stack E-Commerce Platform item first among the personal items. Keep `checklist` and `featured`. |
 | `data/skills.ts` | No change (`skillGroups`, `principles` and `learning` are reused). |
 | `data/pipeline.ts` | No change. |
@@ -394,7 +394,7 @@ everything if JavaScript fails.
 
 - **`metadataBase`, canonical and Open Graph URL:** `https://www.mh-mubin.me`.
 - **JSON-LD:** `jobTitle` "SQA Engineer & Full-Stack Developer", and `worksFor: { "@type": "Organization", "name":
-  "Avian BPO & IT" }`.
+  "Software company" }`.
 - **Title and description:** keep their current meaning; the title stays "Mahmud Hasan Mubin — SQA Engineer &
   Full-Stack Developer".
 - **`public/og.png`:** check whether its text still matches the new headline. If it doesn't, regenerating it is a

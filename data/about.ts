@@ -26,7 +26,7 @@ export const buildVerify = [
 ]
 
 export const stats: Stat[] = [
-  { value: '1+ yr', label: 'Professional SQA', context: `At ${site.company} since May 2025` },
+  { value: '1+ yr', label: 'Professional SQA', context: 'At a software company since May 2025' },
   { value: '7+', label: 'Company projects tested', context: 'Web, Android, iOS and browser extensions' },
   { value: '15+', label: 'A/B variants validated', context: 'Telemetry, routing and analytics events' },
   { value: '6+', label: 'Open-source dev projects', context: 'Node.js, NestJS and React backends and apps' },

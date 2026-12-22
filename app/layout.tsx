@@ -62,7 +62,6 @@ const personSchema = {
   '@type': 'Person',
   name: site.name,
   jobTitle: site.headline,
-  worksFor: { '@type': 'Organization', name: site.company },
   description: site.description,
   url: site.url,
   email: `mailto:${site.email}`,

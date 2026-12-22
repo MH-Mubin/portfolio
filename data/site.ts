@@ -6,7 +6,7 @@ export const site = {
     'SQA Engineer specialising in Playwright test automation, API contract validation and database integrity across web, mobile and browser-extension clients, with a full-stack background in Node.js, NestJS, React and PostgreSQL.',
   availability: 'Open to full-time SQA / SDET roles',
   location: 'Dhaka, Bangladesh',
-  company: 'Avian BPO & IT',
+  company: 'Software company',
   /** The two role lines under the name in the hero. */
   roles: [
     { title: 'SQA Engineer', detail: 'Test Automation & Systems Verification', kind: 'qa' },
